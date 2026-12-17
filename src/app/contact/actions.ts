@@ -24,6 +24,7 @@ export interface ContactFormData {
 
 export interface ContactFormResponse {
   success: boolean;
+  accepted?: boolean;
   error?: string;
 }
 
@@ -94,7 +95,7 @@ export async function submitContactForm(
         // Fall through to Formspree
       } else {
         console.log("Email sent successfully via Resend. ID:", emailData?.id);
-        return { success: true };
+        return { success: true, accepted: Boolean(emailData?.id) };
       }
     } catch (err) {
       console.error("Resend exception:", err instanceof Error ? err.message : err);
@@ -122,7 +123,7 @@ export async function submitContactForm(
       });
 
       if (response.ok) {
-        return { success: true };
+        return { success: true, accepted: true };
       }
 
       const result = await response.json();

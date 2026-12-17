@@ -5,6 +5,7 @@ import * as Accordion from "@radix-ui/react-accordion";
 import { Button, Input, Textarea, FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/ui";
 import { CalendarIcon, MailIcon, MapPinIcon, ChevronDownIcon } from "@/components/icons";
 import { submitContactForm } from "./actions";
+import { contactAccepted } from "@/lib/analytics";
 
 const faqs = [
   {
@@ -143,6 +144,7 @@ export default function ContactPage() {
       });
 
       if (result.success) {
+        if (result.accepted) contactAccepted();
         setStatus("success");
         setFormData({ name: "", email: "", company: "", message: "", website: "" });
         setErrors({});
