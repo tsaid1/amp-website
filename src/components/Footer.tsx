@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import { getAllSlugs } from "@/lib/blog";
+import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import { LinkedInIcon } from "@/components/icons";
 
 const productLinks = [
@@ -104,7 +106,8 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-4 border-t border-[var(--section-dark-border)] py-6 sm:flex-row">
           <p className="text-sm text-[var(--section-dark-text-muted)]">© 2026 Amp Inc.</p>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <AnalyticsConsent slugs={getAllSlugs()} />
             <Link
               href="/privacy"
               className="px-3 py-2 min-h-[44px] flex items-center text-sm text-[var(--section-dark-text-muted)] transition-colors hover:text-[var(--color-primary)]"
