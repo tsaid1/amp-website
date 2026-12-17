@@ -35,7 +35,7 @@ const sections = [
     content: [
       "We use cookies and similar tracking technologies to collect information about your browsing activities and to remember your preferences.",
       "Essential cookies are required for the platform to function properly. These cannot be disabled.",
-      "Analytics cookies help us understand how visitors interact with our website. You can opt out of these through your browser settings.",
+      "If you allow analytics cookies, we use Google Analytics to measure visits, campaign referrals, clicks on demo links and successful contact requests. We do not send the contents of your contact form to Google Analytics. To withdraw consent, open Analytics settings in the footer and select Turn off. We remember your preference in this browser when storage is available.",
       "We do not use advertising cookies or sell your data to third-party advertisers.",
     ],
   },
@@ -88,7 +88,7 @@ export default function PrivacyPage() {
               services.
             </p>
             <p className="mt-4 text-sm text-gray-500">
-              Last updated: January 2026
+              Last updated: December 2026
             </p>
           </FadeIn>
         </div>
